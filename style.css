@@ -907,7 +907,7 @@ html, body {
 .page-home-logo {
   position: absolute !important;
   top: 3px !important;
-  left: 3px !important;
+  left: 5px !important;
   z-index: 9;
 
   display: block;
@@ -934,15 +934,15 @@ html, body {
 
 /* 페이지별 색상 */
 #about .about-logo {
-  color: #FFFFFF !important;
-}
-
-#contents .contents-logo {
   color: #080808 !important;
 }
 
-#review .review-logo {
+#contents .contents-logo {
   color: #FF00FF !important;
+}
+
+#review .review-logo {
+  color: #00FFFF !important;
 }
 
 #contact .contact-logo {
