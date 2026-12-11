@@ -464,3 +464,85 @@ html, body {
     animation-duration: 0.01ms;
   }
 }
+
+
+/* CONTENTS PAGE */
+
+#contents {
+  background-color: #FFFFFF;
+  color: #080808;
+  overflow-y: auto;
+}
+
+.contents-layout {
+  width: 100%;
+  min-height: 100%;
+  padding-bottom: 40px;
+}
+
+.contents-item {
+  width: 100%;
+}
+
+/* 마젠타 제목 행 */
+.contents-heading {
+  min-height: 90px;
+  padding: 22px 40px;
+  display: grid;
+  grid-template-columns: 65px 260px 1fr;
+  align-items: center;
+  gap: 15px;
+  background-color: #FF00FF;
+  color: #080808;
+  border-bottom: 1px solid #080808;
+}
+
+.contents-number,
+.contents-label,
+.contents-heading h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.contents-heading h2 {
+  text-align: right;
+}
+
+/* 흰색 설명 행 */
+.contents-description {
+  min-height: 75px;
+  padding: 24px 40px;
+  display: flex;
+  align-items: center;
+  background-color: #FFFFFF;
+  color: #080808;
+  font-size: 18px;
+  line-height: 1.7;
+  border-bottom: 1px solid #BDBDBD;
+}
+
+/* 모바일 */
+@media (max-width: 768px) {
+  .contents-heading {
+    grid-template-columns: 35px 1fr;
+    gap: 8px 12px;
+    padding: 20px;
+  }
+
+  .contents-heading h2 {
+    grid-column: 1 / -1;
+    text-align: left;
+    font-size: 19px;
+  }
+
+  .contents-number,
+  .contents-label {
+    font-size: 15px;
+  }
+
+  .contents-description {
+    padding: 20px;
+    font-size: 15px;
+  }
+}
