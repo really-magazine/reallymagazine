@@ -889,3 +889,9 @@ html, body {
     font-size: 27px;
   }
 }
+
+/* CONTENTS: 로고와 첫 번째 항목 사이 여백 */
+
+#contents .contents-layout {
+  padding-top: 85px;
+}
