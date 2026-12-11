@@ -381,3 +381,108 @@ html, body {
   }
 }
 
+
+/* =================================
+   PAGE TRANSITION
+================================= */
+
+#app {
+  position: relative;
+}
+
+/* RED TRANSITION CURTAIN */
+
+#page-transition {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 64px;
+
+  background-color: #C00000;
+
+  z-index: 20;
+  pointer-events: none;
+
+  transform: scaleX(0);
+  transform-origin: right center;
+
+  transition: transform 0.55s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+/* CURTAIN COVERS SCREEN */
+
+#page-transition.cover {
+  transform: scaleX(1);
+}
+
+/* CURTAIN REVEALS NEW PAGE */
+
+#page-transition.reveal {
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+/* NAVIGATION STAYS ABOVE CURTAIN */
+
+.bottom-bar {
+  position: relative;
+  z-index: 30;
+}
+
+/* =================================
+   TEXT FADE IN
+================================= */
+
+.fade-item {
+  opacity: 0;
+  transform: translateY(15px);
+}
+
+.screen.text-visible .fade-item {
+  animation: textFadeIn 0.75s ease forwards;
+}
+
+.screen.text-visible .fade-item:nth-child(1) {
+  animation-delay: 0.05s;
+}
+
+.screen.text-visible .fade-item:nth-child(2) {
+  animation-delay: 0.18s;
+}
+
+.screen.text-visible .fade-item:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.screen.text-visible .fade-item:nth-child(4) {
+  animation-delay: 0.42s;
+}
+
+.screen.text-visible .fade-item:nth-child(5) {
+  animation-delay: 0.54s;
+}
+
+@keyframes textFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* REDUCE MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  #page-transition {
+    transition-duration: 0.01ms;
+  }
+
+  .screen.text-visible .fade-item {
+    animation-duration: 0.01ms;
+  }
+}
