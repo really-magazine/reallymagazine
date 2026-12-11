@@ -872,23 +872,6 @@ html, body {
     font-size: 19px;
   }
 }
-/* 페이지별 로고 색상 */
-
-.about-logo {
-  color: #FFFFFF;
-}
-
-.contents-logo {
-  color: #080808;
-}
-
-.review-logo {
-  color: #FF00FF;
-}
-
-.contact-logo {
-  color: #080808;
-}
 
 @media (max-width: 700px) {
   .page-home-logo {
@@ -922,4 +905,22 @@ html, body {
 /* HOME 화면에서는 하위 페이지 로고 숨기기 */
 #home .page-home-logo {
   display: none !important;
+}
+
+/* PAGE HOME LOGO COLORS */
+
+.page-home-logo.about-logo {
+  color: #FFFFFF !important;
+}
+
+.page-home-logo.contents-logo {
+  color: #080808 !important;
+}
+
+.page-home-logo.review-logo {
+  color: #FF00FF !important;
+}
+
+.page-home-logo.contact-logo {
+  color: #080808 !important;
 }
