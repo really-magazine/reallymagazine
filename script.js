@@ -1,16 +1,30 @@
 
 
+
 /* =================================
-   PAGE TRANSITION
+   PAGE TRANSITION SETTINGS
 ================================= */
 
 let isTransitioning = false;
 
 const transitionCurtain = document.getElementById('page-transition');
 
+const transitionColors = {
+  home: '#C00000',
+  about: '#C00000',
+  contents: '#FFFF00',
+  archive: '#00FFFF',
+  contact: '#FFFFFF'
+};
+
 function wait(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
 }
+
+
+/* =================================
+   PAGE TRANSITION
+================================= */
 
 async function showPage(pageId) {
 
@@ -18,47 +32,67 @@ async function showPage(pageId) {
 
   const targetPage = document.getElementById(pageId);
 
-  if (!targetPage || targetPage.classList.contains('active')) return;
-
-  isTransitioning = true;
+  if (!targetPage) return;
 
   const currentPage = document.querySelector('.screen.active');
 
-  // 기존 페이지의 글자 애니메이션 초기화
+  if (currentPage === targetPage) return;
+
+  isTransitioning = true;
+
+  // 이전 페이지의 글자 애니메이션 초기화
   document.querySelectorAll('.screen').forEach(screen => {
     screen.classList.remove('text-visible');
   });
 
-  // 1. 빨간 커튼이 오른쪽에서 왼쪽으로 등장
-  transitionCurtain.classList.remove('reveal');
+  // 목적지에 따라 커튼 색상 변경
+  transitionCurtain.style.backgroundColor =
+    transitionColors[pageId] || '#C00000';
+
+  // 1. 오른쪽에서 컬러가 들어옴
+  transitionCurtain.classList.remove('exit');
   transitionCurtain.classList.add('cover');
 
-  await wait(550);
+  await wait(650);
 
-  // 2. 커튼 뒤에서 새 페이지로 교체
+  // 2. 화면 전체가 컬러로 덮인 순간 페이지 교체
   if (currentPage) {
     currentPage.classList.remove('active');
   }
 
   targetPage.classList.add('active');
 
-  // 3. 빨간 커튼이 왼쪽으로 사라짐
+  // 3. 컬러가 왼쪽으로 빠져나감
   transitionCurtain.classList.remove('cover');
-  transitionCurtain.classList.add('reveal');
+  transitionCurtain.classList.add('exit');
 
-  await wait(550);
+  await wait(650);
 
-  transitionCurtain.classList.remove('reveal');
+  // 4. 커튼 초기화
+  transitionCurtain.classList.remove('exit');
 
-  // 4. 글자가 순서대로 페이드인
+  // 5. 글자 순서대로 페이드인
+  const fadeItems = targetPage.querySelectorAll('.fade-item');
+
+  fadeItems.forEach((item, index) => {
+    item.style.animationDelay = `${index * 0.12}s`;
+  });
+
   targetPage.classList.add('text-visible');
 
-  await wait(900);
+  await wait(1000);
 
   isTransitioning = false;
-
 }
 
+
+/* =================================
+   RETURN TO HOME
+================================= */
+
+function goHome() {
+  showPage('home');
+}
 
 /* =================================
    RETURN TO HOME
