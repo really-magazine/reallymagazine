@@ -1,1 +1,69 @@
 
+name: REALLY REVIEW 작성
+description: REALLY Magazine의 리뷰 게시물을 등록하는 양식입니다.
+title: "[REVIEW] "
+body:
+  - type: input
+    id: review_title
+    attributes:
+      label: 리뷰 제목
+      description: 홈페이지에 표시할 리뷰 제목을 입력해 주세요.
+      placeholder: 리뷰 제목
+    validations:
+      required: true
+
+  - type: input
+    id: review_date
+    attributes:
+      label: 방문 날짜
+      description: YYYY-MM-DD 형식으로 입력해 주세요.
+      placeholder: "2026-12-11"
+    validations:
+      required: true
+
+  - type: input
+    id: review_time
+    attributes:
+      label: 방문 시간
+      placeholder: "예: 14:30"
+    validations:
+      required: false
+
+  - type: input
+    id: review_place
+    attributes:
+      label: 장소 또는 행사명
+      placeholder: 장소 및 행사 이름
+    validations:
+      required: true
+
+  - type: textarea
+    id: review_content
+    attributes:
+      label: 리뷰 본문
+      description: 홈페이지에 게시할 리뷰 내용을 입력해 주세요.
+      placeholder: 리뷰 내용을 작성해 주세요.
+    validations:
+      required: true
+
+  - type: textarea
+    id: image_info
+    attributes:
+      label: 사진 및 사진 설명
+      description: 사용할 사진의 순서와 각 사진의 설명, 출처를 적어 주세요. 사진 파일은 이슈 등록 후 댓글에 첨부해 주세요.
+      placeholder: |
+        1. 대표 이미지 - 사진 설명 / 촬영자
+        2. 본문 사진 1 - 사진 설명 / 촬영자
+        3. 본문 사진 2 - 사진 설명 / 촬영자
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: 추가 메모
+      description: 홈페이지에 표시할 필요가 없는 내부 전달 사항이 있다면 적어 주세요.
+      placeholder: 추가 메모
+    validations:
+      required: false
+
