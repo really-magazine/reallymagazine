@@ -966,3 +966,32 @@ html, body {
 #home .page-home-logo {
   display: none !important;
 }
+
+/* BOTTOM BAR DISPLAY FIX */
+
+#app {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100vh;
+  height: 100dvh;
+}
+
+#app > .bottom-bar {
+  display: grid !important;
+  position: relative !important;
+  flex: 0 0 64px !important;
+  width: 100% !important;
+  height: 64px !important;
+  min-height: 64px !important;
+  z-index: 30 !important;
+  background: #FFFFFF !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+#app > .bottom-bar .nav-button {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  color: #080808 !important;
+}
