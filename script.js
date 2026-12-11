@@ -96,19 +96,79 @@ function goHome() {
   showPage('home');
 }
 
-/* =================================
-   RETURN TO HOME
-================================= */
-
-function goHome() {
-  showPage('home');
-}
 
 /* =================================
-   RETURN TO HOME
+   REALLY REVIEW DATA
 ================================= */
 
-function goHome() {
-  showPage('home');
+async function loadReviews() {
+  const reviewList = document.getElementById('review-list');
+
+  if (!reviewList) return;
+
+  try {
+    const response = await fetch('./reviews.json');
+
+    if (!response.ok) {
+      throw new Error('리뷰 데이터를 불러오지 못했습니다.');
+    }
+
+    const reviews = await response.json();
+
+    reviewList.innerHTML = '';
+
+    if (!reviews.length) {
+      reviewList.innerHTML =
+        '<p class="review-empty">아직 등록된 리뷰가 없습니다.</p>';
+      return;
+    }
+
+    reviews.forEach(review => {
+      const card = document.createElement('article');
+      card.className = 'review-card';
+
+      const image = document.createElement('img');
+      image.className = 'review-card-image';
+      image.alt = review.title || 'REALLY Review';
+
+      // 사진 주소가 등록되어 있다면 표시
+      const imageUrl = (review.imageInfo || '').match(
+        /https?:\/\/[^\s)]+/i
+      );
+
+      if (imageUrl) {
+        image.src = imageUrl[0];
+      }
+
+      const info = document.createElement('div');
+      info.className = 'review-card-info';
+
+      const title = document.createElement('h2');
+      title.className = 'review-card-title';
+      title.textContent = review.title || '';
+
+      const meta = document.createElement('div');
+      meta.className = 'review-card-meta';
+      meta.textContent = [
+        review.date,
+        review.time,
+        review.place
+      ].filter(Boolean).join(' · ');
+
+      info.appendChild(title);
+      info.appendChild(meta);
+
+      card.appendChild(image);
+      card.appendChild(info);
+
+      reviewList.appendChild(card);
+    });
+
+  } catch (error) {
+    console.error('REALLY Review:', error);
+    reviewList.innerHTML =
+      '<p class="review-empty">리뷰를 불러오지 못했습니다.</p>';
+  }
 }
 
+document.addEventListener('DOMContentLoaded', loadReviews);
