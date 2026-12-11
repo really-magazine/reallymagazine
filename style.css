@@ -550,3 +550,113 @@ html, body {
     font-size: 15px;
   }
 }
+
+
+/* REVIEW PAGE */
+
+#review {
+  background: #FFFFFF;
+  color: #080808;
+  overflow-y: auto;
+}
+
+.review-page {
+  width: 100%;
+  min-height: 100%;
+  padding: 50px 40px 100px;
+}
+
+.review-header {
+  margin-bottom: 40px;
+}
+
+.review-header h1 {
+  margin: 0 0 10px;
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.review-header p {
+  margin: 0;
+  font-size: 15px;
+}
+
+.review-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.review-empty {
+  grid-column: 1 / -1;
+  padding: 60px 0;
+  text-align: center;
+  font-size: 15px;
+}
+
+.review-card {
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  cursor: pointer;
+  border: 1px solid #080808;
+  background: #FFFFFF;
+}
+
+.review-card-image {
+  width: 100%;
+  height: 60%;
+  object-fit: cover;
+  background: #EEEEEE;
+}
+
+.review-card-info {
+  height: 40%;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #080808;
+}
+
+.review-card-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.review-card-meta {
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .review-page {
+    padding: 30px 20px 80px;
+  }
+
+  .review-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .review-card-info {
+    padding: 10px;
+  }
+
+  .review-card-title {
+    font-size: 14px;
+  }
+
+  .review-card-meta {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .review-grid {
+    grid-template-columns: 1fr;
+  }
+}
