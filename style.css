@@ -660,3 +660,174 @@ html, body {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* =================================
+   CONTACT PAGE
+================================= */
+
+#contact {
+  background: #FFFFFF;
+  color: #080808;
+  overflow-y: auto;
+}
+
+.contact-page {
+  min-height: 100%;
+  padding: 38px 5% 28px;
+  display: flex;
+  flex-direction: column;
+  font-family: Arial, "Noto Sans KR", sans-serif;
+}
+
+.contact-top {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #080808;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.contact-title {
+  padding: 55px 0 45px;
+  border-bottom: 1px solid #080808;
+}
+
+.contact-kicker {
+  margin-bottom: 12px;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.contact-title h1 {
+  margin: 0 0 22px;
+  font-family: "Times New Roman", serif;
+  font-size: clamp(58px, 9vw, 112px);
+  font-weight: normal;
+  letter-spacing: -3px;
+}
+
+.contact-intro {
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.contact-list {
+  width: 100%;
+}
+
+.contact-row {
+  display: grid;
+  grid-template-columns: 55px 1.2fr 1fr;
+  align-items: center;
+  gap: 20px;
+  min-height: 110px;
+  border-bottom: 1px solid #BDBDBD;
+}
+
+.contact-number {
+  font-family: "Times New Roman", serif;
+  font-size: 18px;
+}
+
+.contact-category h2 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+}
+
+.contact-category p,
+.contact-link {
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.contact-link {
+  color: #080808;
+  text-align: right;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.contact-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.contact-note {
+  padding: 35px 0;
+  border-bottom: 1px solid #080808;
+}
+
+.contact-note p:first-child {
+  margin-bottom: 12px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.contact-note p:last-child {
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.contact-legal {
+  padding-top: 24px;
+  margin-top: auto;
+}
+
+.contact-legal p {
+  margin-bottom: 7px;
+  font-size: 10px;
+  line-height: 1.7;
+  color: #555555;
+}
+
+@media (max-width: 700px) {
+  .contact-page {
+    padding: 25px 6% 22px;
+  }
+
+  .contact-top {
+    font-size: 9px;
+    letter-spacing: 0.5px;
+  }
+
+  .contact-title {
+    padding: 45px 0 35px;
+  }
+
+  .contact-title h1 {
+    font-size: 64px;
+  }
+
+  .contact-intro {
+    font-size: 13px;
+  }
+
+  .contact-row {
+    grid-template-columns: 30px 1fr;
+    gap: 10px;
+    padding: 18px 0;
+  }
+
+  .contact-link {
+    grid-column: 2;
+    text-align: left;
+    font-size: 12px;
+  }
+
+  .contact-category h2 {
+    font-size: 13px;
+  }
+
+  .contact-category p {
+    font-size: 11px;
+  }
+
+  .contact-legal p {
+    font-size: 9px;
+  }
+}
