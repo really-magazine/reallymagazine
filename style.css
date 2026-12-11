@@ -484,7 +484,7 @@ html, body {
   width: 100%;
 }
 
-/* 마젠타 제목 행 */
+/* 제목 행 */
 .contents-heading {
   min-height: 90px;
   padding: 22px 40px;
@@ -492,7 +492,7 @@ html, body {
   grid-template-columns: 65px 260px 1fr;
   align-items: center;
   gap: 15px;
-  background-color: #FF00FF;
+  background-color: #c00000;
   color: #080808;
   border-bottom: 1px solid #080808;
 }
