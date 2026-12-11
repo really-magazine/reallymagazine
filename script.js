@@ -1,6 +1,4 @@
 
-
-
 /* =================================
    PAGE TRANSITION SETTINGS
 ================================= */
@@ -63,15 +61,19 @@ async function showPage(pageId) {
   targetPage.classList.add('active');
 
   // 3. 컬러가 왼쪽으로 빠져나감
-  transitionCurtain.classList.remove('cover');
-  transitionCurtain.classList.add('exit');
+transitionCurtain.classList.remove('cover');
+transitionCurtain.classList.add('exit');
 
-  await wait(650);
+await wait(650);
 
-  // 4. 커튼 초기화
-  transitionCurtain.classList.remove('exit');
+// 화면 밖 오른쪽으로 즉시 초기화 (애니메이션 없음)
+transitionCurtain.classList.add('reset');
+transitionCurtain.classList.remove('exit');
 
-  // 5. 글자 순서대로 페이드인
+await wait(20);
+transitionCurtain.classList.remove('reset');
+
+  // 4. 글자 순서대로 페이드인
   const fadeItems = targetPage.querySelectorAll('.fade-item');
 
   fadeItems.forEach((item, index) => {
