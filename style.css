@@ -963,3 +963,6 @@ html, body {
   }
 }
 
+#home .page-home-logo {
+  display: none !important;
+}
