@@ -6,17 +6,6 @@
 let isTransitioning = false;
 
 const transitionCurtain = document.getElementById('page-transition');
-// FIX: Keep navigation and transition outside page sections
-const appRoot = document.getElementById('app');
-const bottomBar = document.querySelector('.bottom-bar');
-
-if (appRoot && bottomBar) {
-  appRoot.appendChild(bottomBar);
-}
-
-if (appRoot && transitionCurtain) {
-  appRoot.appendChild(transitionCurtain);
-}
 
 const transitionColors = {
   home: '#C00000',
