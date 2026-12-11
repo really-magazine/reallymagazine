@@ -11,7 +11,7 @@ const transitionColors = {
   home: '#C00000',
   about: '#C00000',
   contents: '#FFFF00',
-  archive: '#00FFFF',
+  review: '#00FFFF',
   contact: '#FFFFFF'
 };
 
