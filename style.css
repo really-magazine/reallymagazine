@@ -895,3 +895,18 @@ html, body {
 #contents .contents-layout {
   padding-top: 85px;
 }
+
+/* REALLY HOME LOGO BUTTON FIX */
+
+.page-home-logo {
+  display: inline-block;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0;
+  appearance: none;
+}
