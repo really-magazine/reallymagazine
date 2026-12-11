@@ -918,3 +918,8 @@ html, body {
   margin: 0;
   appearance: none;
 }
+
+/* HOME 화면에서는 하위 페이지 로고 숨기기 */
+#home .page-home-logo {
+  display: none !important;
+}
