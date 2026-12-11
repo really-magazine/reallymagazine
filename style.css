@@ -522,6 +522,10 @@ html, body {
   border-bottom: 1px solid #BDBDBD;
 }
 
+#page-transition.reset {
+  transition: none !important;
+  transform: translateX(100%);
+}
 /* 모바일 */
 @media (max-width: 768px) {
   .contents-heading {
