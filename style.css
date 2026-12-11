@@ -831,3 +831,61 @@ html, body {
     font-size: 9px;
   }
 }
+
+
+/* =================================
+   SUB PAGE HOME LOGO
+================================= */
+
+.screen {
+  position: relative;
+}
+
+.page-home-logo {
+  position: absolute;
+  top: 20px;
+  left: 32px;
+  z-index: 8;
+
+  border: none;
+  background: transparent;
+  padding: 0;
+
+  font-family: 'STIX Two Text', Georgia, serif;
+  font-size: clamp(25px, 3vw, 38px);
+  font-weight: 700;
+  letter-spacing: -1.5px;
+
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.page-home-logo:hover {
+  opacity: 0.55;
+}
+
+/* 페이지별 로고 색상 */
+
+.about-logo {
+  color: #FFFFFF;
+}
+
+.contents-logo {
+  color: #080808;
+}
+
+.review-logo {
+  color: #FF00FF;
+}
+
+.contact-logo {
+  color: #080808;
+}
+
+@media (max-width: 700px) {
+  .page-home-logo {
+    top: 14px;
+    left: 20px;
+    font-size: 27px;
+  }
+}
