@@ -12,7 +12,7 @@ const transitionColors = {
   about: '#C00000',
   contents: '#FFFF00',
   review: '#00FFFF',
-  contact: '#FFFFFF'
+  contact: '#080808'
 };
 
 function wait(ms) {
