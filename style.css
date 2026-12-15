@@ -1214,3 +1214,45 @@ gap: 3%;
 .home-story {
   color: #FFFFFF;
 }
+
+/* HOME MAGAZINE MOCKUP */
+
+.home-mockup {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(220px, 27vw, 390px);
+  max-height: calc(100% - 100px);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.home-mockup img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(100vh - 160px);
+  object-fit: contain;
+}
+
+/* 기존 로고와 글씨는 목업보다 위에 표시 */
+.top-logo,
+.home-editorial,
+.brand-area {
+  z-index: 4;
+}
+
+/* MOBILE */
+@media (max-width: 700px) {
+  .home-mockup {
+    width: clamp(180px, 52vw, 280px);
+  }
+
+  .home-mockup img {
+    max-height: calc(100vh - 180px);
+  }
+}
