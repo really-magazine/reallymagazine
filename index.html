@@ -197,24 +197,29 @@
 
 
   <!-- ART NEWS -->
-  <section id="art news" class="screen">
+<section id="artnews" class="screen">
 
-    <button class="page-home-logo art news-logo"
-      onclick="showPage('home')">REALLY</button>
+  <button class="page-home-logo artnews-logo"
+    onclick="showPage('home')">REALLY</button>
 
-    <div class="art news-page">
+  <div class="news-page">
 
-      <div class="art news-header">
-        <h1>ART NEWS</h1>
-        <p>Places, people and things we experienced.</p>
-      </div>
-
-      <div id="art news-list" class="art news-grid">
-        <p class="art news-empty">아직 등록된 리뷰가 없습니다.</p>
-      </div>
-
+    <div class="news-header">
+      <h1>ART NEWS</h1>
+      <p>Places, people and things we experienced.</p>
     </div>
-  </section>
+
+    <div id="artnews-list" class="artnews-grid">
+      <p class="artnews-empty">게시물을 불러오는 중입니다.</p>
+    </div>
+
+    <div id="artnews-detail" class="artnews-detail" hidden>
+      <button id="artnews-back" type="button">← BACK TO LIST</button>
+      <div id="artnews-full-content"></div>
+    </div>
+
+  </div>
+</section>
 
 
   <!-- CONTACT -->
