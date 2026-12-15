@@ -11,7 +11,7 @@ const transitionColors = {
   home: '#C00000',
   about: '#C00000',
   contents: '#FFFF00',
-  review: '#00FFFF',
+  art news: '#00FFFF',
   contact: '#080808'
 };
 
@@ -98,41 +98,41 @@ function goHome() {
 
 
 /* =================================
-   REALLY REVIEW DATA
+   REALLY ART NEWS DATA
 ================================= */
 
-async function loadReviews() {
-  const reviewList = document.getElementById('review-list');
+async function loadartnews() {
+  const artnewsList = document.getElementById('artnews-list');
 
-  if (!reviewList) return;
+  if (!artnewsList) return;
 
   try {
-    const response = await fetch('./reviews.json');
+    const response = await fetch('./artnews.json');
 
     if (!response.ok) {
       throw new Error('리뷰 데이터를 불러오지 못했습니다.');
     }
 
-    const reviews = await response.json();
+    const artnews = await response.json();
 
-    reviewList.innerHTML = '';
+    artnewsList.innerHTML = '';
 
-    if (!reviews.length) {
-      reviewList.innerHTML =
-        '<p class="review-empty">아직 등록된 리뷰가 없습니다.</p>';
+    if (!artnews.length) {
+      artnewsList.innerHTML =
+        '<p class="artnews-empty">아직 등록된 리뷰가 없습니다.</p>';
       return;
     }
 
-    reviews.forEach(review => {
+    artnews.forEach(artnews => {
       const card = document.createElement('article');
-      card.className = 'review-card';
+      card.className = 'artnews-card';
 
       const image = document.createElement('img');
-      image.className = 'review-card-image';
-      image.alt = review.title || 'REALLY Review';
+      image.className = 'artnews-card-image';
+      image.alt = artnews.title || 'REALLY Artnews';
 
       // 사진 주소가 등록되어 있다면 표시
-      const imageUrl = (review.imageInfo || '').match(
+      const imageUrl = (artnews.imageInfo || '').match(
         /https?:\/\/[^\s)]+/i
       );
 
@@ -141,18 +141,18 @@ async function loadReviews() {
       }
 
       const info = document.createElement('div');
-      info.className = 'review-card-info';
+      info.className = 'artnews-card-info';
 
       const title = document.createElement('h2');
-      title.className = 'review-card-title';
-      title.textContent = review.title || '';
+      title.className = 'artnews-card-title';
+      title.textContent = artnews.title || '';
 
       const meta = document.createElement('div');
-      meta.className = 'review-card-meta';
+      meta.className = 'artnews-card-meta';
       meta.textContent = [
-        review.date,
-        review.time,
-        review.place
+        artnews.date,
+        artnews.time,
+        artnews.place
       ].filter(Boolean).join(' · ');
 
       info.appendChild(title);
@@ -161,14 +161,14 @@ async function loadReviews() {
       card.appendChild(image);
       card.appendChild(info);
 
-      reviewList.appendChild(card);
+      artnewsList.appendChild(card);
     });
 
   } catch (error) {
-    console.error('REALLY Review:', error);
-    reviewList.innerHTML =
-      '<p class="review-empty">리뷰를 불러오지 못했습니다.</p>';
+    console.error('REALLY Artnews:', error);
+    artnewsList.innerHTML =
+      '<p class="artnews-empty">리뷰를 불러오지 못했습니다.</p>';
   }
 }
 
-document.addEventListener('DOMContentLoaded', loadReviews);
+document.addEventListener('DOMContentLoaded', loadArtnews);
