@@ -1214,3 +1214,78 @@ gap: 3%;
 .home-story {
   color: #FFFFFF;
 }
+
+/* PUBLISHER'S STATEMENT */
+
+.publisher-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: Impact, "Arial Narrow", sans-serif;
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: #FFFFFF;
+  border-bottom: 1px solid rgba(255,255,255,0.5);
+  padding-bottom: 14px;
+}
+
+.publisher-label span {
+  font-family: Arial, sans-serif;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.publisher-content {
+  margin: auto 0;
+  padding: 35px 0;
+}
+
+.publisher-quote {
+  margin: 0;
+  font-size: clamp(30px, 3.2vw, 52px);
+  line-height: 1.35;
+  letter-spacing: -2px;
+  font-weight: 800;
+  color: #FFFFFF;
+  word-break: keep-all;
+}
+
+.publisher-divider {
+  width: 42px;
+  height: 3px;
+  background: #FFFFFF;
+  margin: 28px 0;
+}
+
+.publisher-body {
+  max-width: 540px;
+  font-size: clamp(12px, 0.95vw, 14px);
+  line-height: 2;
+  letter-spacing: -0.2px;
+  color: #FFFFFF;
+  word-break: keep-all;
+}
+
+.publisher-body p {
+  margin: 0 0 15px;
+}
+
+.publisher-signature {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  border-top: 1px solid rgba(255,255,255,0.5);
+  padding-top: 14px;
+  color: #FFFFFF;
+}
+
+.publisher-signature span {
+  font-family: Impact, sans-serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.publisher-signature strong {
+  font-size: 15px;
+  letter-spacing: 1px;
+}
