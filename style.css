@@ -128,7 +128,7 @@ html, body {
 
 .brand-keyword {
   font-family: Impact, "Arial Narrow", sans-serif;
-  font-size: clamp(11px, 1.25vw, 17px);
+  font-size: clamp(7px, 0.9vw, 10px);
   font-weight: normal;
   letter-spacing: 1.5px;
   line-height: 1.8;
