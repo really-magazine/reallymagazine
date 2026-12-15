@@ -1214,10 +1214,3 @@ gap: 3%;
 .home-story {
   color: #FFFFFF;
 }
-
-/* 기존 빨간 브랜드 영역 유지 */
-.brand-area {
-  bottom: 40px;
-  left: 40px;
-  z-index: 4;
-}
