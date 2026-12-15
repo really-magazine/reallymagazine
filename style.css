@@ -1257,3 +1257,11 @@ gap: 3%;
   font-size: 11px;
   letter-spacing: 1.5px;
 }
+
+/* MOBILE HOME: SHOW VOL.01 ONLY */
+@media (max-width: 700px) {
+  .home-credits,
+  .home-story {
+    display: none !important;
+  }
+}
