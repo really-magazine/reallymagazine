@@ -29,51 +29,43 @@ async function showPage(pageId) {
   if (isTransitioning) return;
 
   const targetPage = document.getElementById(pageId);
-
   if (!targetPage) return;
 
   const currentPage = document.querySelector('.screen.active');
-
   if (currentPage === targetPage) return;
 
   isTransitioning = true;
 
-  // 이전 페이지의 글자 애니메이션 초기화
   document.querySelectorAll('.screen').forEach(screen => {
     screen.classList.remove('text-visible');
   });
 
-  // 목적지에 따라 커튼 색상 변경
   transitionCurtain.style.backgroundColor =
     transitionColors[pageId] || '#C00000';
 
-  // 1. 오른쪽에서 컬러가 들어옴
   transitionCurtain.classList.remove('exit');
   transitionCurtain.classList.add('cover');
 
   await wait(650);
 
-  // 2. 화면 전체가 컬러로 덮인 순간 페이지 교체
   if (currentPage) {
     currentPage.classList.remove('active');
   }
 
   targetPage.classList.add('active');
 
-  // 3. 컬러가 왼쪽으로 빠져나감
-transitionCurtain.classList.remove('cover');
-transitionCurtain.classList.add('exit');
+  transitionCurtain.classList.remove('cover');
+  transitionCurtain.classList.add('exit');
 
-await wait(650);
+  await wait(650);
 
-// 화면 밖 오른쪽으로 즉시 초기화 (애니메이션 없음)
-transitionCurtain.classList.add('reset');
-transitionCurtain.classList.remove('exit');
+  transitionCurtain.classList.add('reset');
+  transitionCurtain.classList.remove('exit');
 
-await wait(20);
-transitionCurtain.classList.remove('reset');
+  await wait(20);
 
-  // 4. 글자 순서대로 페이드인
+  transitionCurtain.classList.remove('reset');
+
   const fadeItems = targetPage.querySelectorAll('.fade-item');
 
   fadeItems.forEach((item, index) => {
@@ -98,61 +90,55 @@ function goHome() {
 
 
 /* =================================
-   REALLY ART NEWS DATA
+   REALLY ART NEWS
 ================================= */
 
-async function loadartnews() {
-  const artnewsList = document.getElementById('artnews-list');
+async function loadArtNews() {
 
-  if (!artnewsList) return;
+  const list = document.getElementById('artnews-list');
+  if (!list) return;
 
   try {
+
     const response = await fetch('./artnews.json');
 
     if (!response.ok) {
-      throw new Error('리뷰 데이터를 불러오지 못했습니다.');
+      throw new Error('게시물 목록을 불러오지 못했습니다.');
     }
 
-    const artnews = await response.json();
+    const articles = await response.json();
 
-    artnewsList.innerHTML = '';
+    list.innerHTML = '';
 
-    if (!artnews.length) {
-      artnewsList.innerHTML =
-        '<p class="artnews-empty">아직 등록된 리뷰가 없습니다.</p>';
+    if (!articles.length) {
+      list.textContent = '아직 등록된 게시물이 없습니다.';
       return;
     }
 
-    artnews.forEach(artnews => {
+    articles.forEach(article => {
+
       const card = document.createElement('article');
       card.className = 'artnews-card';
 
       const image = document.createElement('img');
       image.className = 'artnews-card-image';
-      image.alt = artnews.title || 'REALLY Artnews';
-
-      // 사진 주소가 등록되어 있다면 표시
-      const imageUrl = (artnews.imageInfo || '').match(
-        /https?:\/\/[^\s)]+/i
-      );
-
-      if (imageUrl) {
-        image.src = imageUrl[0];
-      }
+      image.src = article.image;
+      image.alt = article.title;
+      image.loading = 'lazy';
 
       const info = document.createElement('div');
       info.className = 'artnews-card-info';
 
       const title = document.createElement('h2');
       title.className = 'artnews-card-title';
-      title.textContent = artnews.title || '';
+      title.textContent = article.title;
 
       const meta = document.createElement('div');
       meta.className = 'artnews-card-meta';
       meta.textContent = [
-        artnews.date,
-        artnews.time,
-        artnews.place
+        article.date,
+        article.time,
+        article.place
       ].filter(Boolean).join(' · ');
 
       info.appendChild(title);
@@ -161,14 +147,82 @@ async function loadartnews() {
       card.appendChild(image);
       card.appendChild(info);
 
-      artnewsList.appendChild(card);
+      card.addEventListener('click', () => {
+        openArtNews(article);
+      });
+
+      list.appendChild(card);
+
     });
 
   } catch (error) {
-    console.error('REALLY Artnews:', error);
-    artnewsList.innerHTML =
-      '<p class="artnews-empty">리뷰를 불러오지 못했습니다.</p>';
+
+    console.error('ART NEWS:', error);
+    list.textContent = '게시물을 불러오지 못했습니다.';
+
   }
+}
+
+
+/* =================================
+   OPEN FULL ARTICLE
+================================= */
+
+async function openArtNews(article) {
+
+  const list = document.getElementById('artnews-list');
+  const detail = document.getElementById('artnews-detail');
+  const content = document.getElementById('artnews-full-content');
+
+  try {
+
+    const response = await fetch(article.contentFile);
+
+    if (!response.ok) {
+      throw new Error('전문을 불러오지 못했습니다.');
+    }
+
+    const fullText = await response.text();
+
+    content.textContent = fullText;
+
+    list.hidden = true;
+    detail.hidden = false;
+
+  } catch (error) {
+
+    console.error('ART NEWS ARTICLE:', error);
+    content.textContent = '전문을 불러오지 못했습니다.';
+
+    list.hidden = true;
+    detail.hidden = false;
+
+  }
+
+}
+
+
+/* =================================
+   BACK TO ARTICLE LIST
+================================= */
+
+document.addEventListener('DOMContentLoaded', () => {
+
+  loadArtNews();
+
+  const backButton = document.getElementById('artnews-back');
+
+  if (backButton) {
+    backButton.addEventListener('click', () => {
+
+      document.getElementById('artnews-detail').hidden = true;
+      document.getElementById('artnews-list').hidden = false;
+
+    });
+  }
+
+});
+
 }
 
 document.addEventListener('DOMContentLoaded', loadartnews);
