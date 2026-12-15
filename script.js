@@ -222,5 +222,3 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
 });
-
-}
