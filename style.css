@@ -1160,8 +1160,8 @@ gap: 3%;
 
 .home-story {
   margin-top: 25px;
-  font-size: 13px;
-  line-height: 1.9;
+  font-size: 11px;
+  line-height: 1.7;
   font-weight: 400;
   word-break: keep-all;
 }
@@ -1193,9 +1193,9 @@ gap: 3%;
   }
 
   .home-story {
-    font-size: 12px;
-    line-height: 1.8;
-  }
+  font-size: 11px;
+  line-height: 1.8;
+}
 }
 
 /* HOME EDITORIAL - VISIBILITY & POSITION */
