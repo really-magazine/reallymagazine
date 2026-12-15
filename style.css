@@ -1196,3 +1196,27 @@ gap: 3%;
     line-height: 1.8;
   }
 }
+
+/* HOME EDITORIAL - VISIBILITY & POSITION */
+
+.home-editorial {
+  bottom: 210px;
+  color: #FFFFFF;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.75);
+}
+
+.home-volume-link {
+  color: #FFFFFF;
+}
+
+.home-credits,
+.home-story {
+  color: #FFFFFF;
+}
+
+/* 기존 빨간 브랜드 영역 유지 */
+.brand-area {
+  bottom: 40px;
+  left: 40px;
+  z-index: 4;
+}
