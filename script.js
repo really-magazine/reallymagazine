@@ -11,7 +11,7 @@ const transitionColors = {
   home: '#C00000',
   about: '#C00000',
   contents: '#FFFF00',
-  art news: '#00FFFF',
+  'art news': '#00FFFF',
   contact: '#080808'
 };
 
@@ -171,4 +171,4 @@ async function loadartnews() {
   }
 }
 
-document.addEventListener('DOMContentLoaded', loadArtnews);
+document.addEventListener('DOMContentLoaded', loadartnews);
