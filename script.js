@@ -106,7 +106,8 @@ async function loadArtNews() {
       throw new Error('게시물 목록을 불러오지 못했습니다.');
     }
 
-    const articles = await response.json();
+    const articles = (await response.json())
+  .filter(article => article.status === 'published');
 
     list.innerHTML = '';
 
