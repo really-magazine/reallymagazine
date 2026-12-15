@@ -5,15 +5,15 @@
     "date": "2026.12.12",
     "time": "18:00",
     "place": "스튜디오 열혈 · 양주",
-    "image": "bodies-death.jpg",
-    "contentFile": "bodies-death.txt"
+    "image": "artnews/image/bodies-death.jpg",
+    "contentFile": "artnews/texts/bodies-death.txt"
   },
   {
     "title": "박영성 안무가 신작 〈불편한 휴식〉",
     "date": "2026.09.11",
     "time": "19:30",
     "place": "M극장 · 서울",
-    "image": "uncomfortable-rest.jpg",
-    "contentFile": "uncomfortable-rest.txt"
+    "image": "artnews/image/uncomfortable-rest.jpg",
+    "contentFile": "artnews/texts/uncomfortable-rest.txt"
   }
 ]
