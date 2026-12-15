@@ -6,8 +6,8 @@
     "time": "18:00",
     "place": "스튜디오 열혈 · 양주",
     "image": "artnews/image/bodies-death.jpg",
-    "contentFile": "artnews/texts/bodies-death.txt"
-    "status": "draft",
+    "contentFile": "artnews/texts/bodies-death.txt",
+    "status": "draft"
   },
   {
     "title": "박영성 안무가 신작 〈불편한 휴식〉",
@@ -15,8 +15,7 @@
     "time": "19:30",
     "place": "M극장 · 서울",
     "image": "artnews/image/uncomfortable-rest.jpg",
-    "contentFile": "artnews/texts/uncomfortable-rest.txt"
-    "status": "draft",
+    "contentFile": "artnews/texts/uncomfortable-rest.txt",
+    "status": "draft"
   }
 ]
-
