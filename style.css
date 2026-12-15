@@ -995,3 +995,33 @@ html, body {
   opacity: 1 !important;
   color: #080808 !important;
 }
+
+/* ART NEWS PAGE - TOP SPACING */
+
+.news-page {
+  width: 100%;
+  min-height: 100%;
+  padding: 55px 40px 100px;
+}
+
+.news-header {
+  margin-bottom: 40px;
+}
+
+.news-header h1 {
+  margin: 0 0 10px;
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.news-header p {
+  margin: 0;
+  font-size: 15px;
+}
+
+@media (max-width: 700px) {
+  .news-page {
+    padding: 45px 20px 80px;
+  }
+}
