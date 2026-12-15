@@ -112,7 +112,7 @@ async function loadArtNews() {
     list.innerHTML = '';
 
     if (!articles.length) {
-      list.textContent = '아직 등록된 게시물이 없습니다.';
+      list.textContent = '새로운 소식을 준비하고 있습니다.';
       return;
     }
 
